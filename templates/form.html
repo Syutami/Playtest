@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Новый плейтест · Playtest{% endblock %}
+{% block content %}
+<h1>Новый плейтест</h1>
+<form class="card" method="post" action="{{ url_for('create_form') }}">
+  <label>Название<input name="title" maxlength="120" required></label>
+  <label>Игра<input name="game" maxlength="120" required></label>
+  <label>Версия сборки<input name="build" maxlength="40" required></label>
+  <label>Площадка<input name="location" required></label>
+  <label>Описание<textarea name="description" rows="4" required></textarea></label>
+  <button>Сохранить</button>
+</form>
+{% endblock %}

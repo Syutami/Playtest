@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Каталог плейтестов · Playtest{% endblock %}
+{% block content %}
+<h1>Каталог плейтестов</h1>
+<form class="search" method="get" action="{{ url_for('catalog') }}">
+  <label>Название или игра<input name="q" value="{{ q }}" placeholder="Например, Лесной маршрут"></label>
+  <button>Найти</button>
+</form>
+{% if events %}
+<div class="grid">
+{% for event in events %}
+  <article class="card">
+    <p class="meta">{{ event.game }} · сборка {{ event.build }}</p>
+    <h2><a href="{{ url_for('details', event_id=event.id) }}">{{ event.title }}</a></h2>
+    <p>{{ event.description }}</p>
+    <p class="meta">{{ event.location }}</p>
+  </article>
+{% endfor %}
+</div>
+{% else %}<p>Плейтесты не найдены.</p>{% endif %}
+{% endblock %}

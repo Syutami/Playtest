@@ -1,0 +1,32 @@
+name: playtest-pz12
+
+services:
+  api:
+    image: playtest-pz12-api:local
+    build: .
+    environment:
+      PLAYTEST_MONGO_URI: mongodb://database:27017
+      PLAYTEST_MONGO_DB: playtest
+    ports:
+      - "127.0.0.1:8120:8080"
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/openapi.json', timeout=2).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  database:
+    image: mongo:8.0
+    volumes:
+      - playtest_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ping: 1}).ok === 1 ? 0 : 1)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+volumes:
+  playtest_data:
